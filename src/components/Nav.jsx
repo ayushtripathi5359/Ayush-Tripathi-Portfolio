@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { emit } from '../data/profile.js'
+import { PROFILE, emit } from '../data/profile.js'
 
 const LINKS = [
   { label: 'Work',       href: '#section-projects' },
@@ -111,7 +111,7 @@ export default function Nav() {
             <button className="pill-btn" onClick={() => { setOpen(false); emit('app:terminal') }}>&gt;_ Terminal</button>
             <button className="pill-btn" onClick={() => { setOpen(false); emit('app:game') }}>Bug Squash</button>
           </div>
-          <a href="/Ayush-Tripathi-Resume.pdf" target="_blank" rel="noopener noreferrer"
+          <a href={PROFILE.resume} target="_blank" rel="noopener noreferrer"
             style={{ fontFamily: "'DM Mono', monospace", fontSize: '11px', letterSpacing: '0.2em', color: '#FFD166', textTransform: 'uppercase' }}>
             Resume ↗
           </a>

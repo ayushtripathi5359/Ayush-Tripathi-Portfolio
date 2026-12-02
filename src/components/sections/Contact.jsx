@@ -1,15 +1,16 @@
 import { useRef, useState, useEffect } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
-import { emit } from '../../data/profile.js'
+import { PROFILE, emit } from '../../data/profile.js'
 
 const SOCIALS = [
-  { label: 'Resume',   href: '/Ayush-Tripathi-Resume.pdf' },
-  { label: 'GitHub',   href: 'https://github.com/ayushtripathi5359' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ayush-tripathi-74171b1b9/' },]
+  { label: 'Resume', href: PROFILE.resume },
+  { label: 'GitHub', href: PROFILE.github },
+  { label: 'LinkedIn', href: PROFILE.linkedin },
+  { label: 'LeetCode', href: PROFILE.leetcode },
+]
 
 const PALETTE = ['#FFD166', '#FF6B6B', '#4ECDC4', '#C77DFF']
-const EMAIL   = 'ayushtripathi5359@gmail.com'
 
 function SocialLink({ label, href }) {
   const [hovered, setHovered] = useState(false)
@@ -30,7 +31,7 @@ function SocialLink({ label, href }) {
 
 function EmailCTA() {
   const [charColors, setCharColors] = useState([])
-  const chars = EMAIL.split('')
+  const chars = PROFILE.email.split('')
 
   const handleEnter = () => {
     const colors = chars.map(() => PALETTE[Math.floor(Math.random() * PALETTE.length)])
@@ -40,7 +41,7 @@ function EmailCTA() {
 
   return (
     <a
-      href={`https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}`}
+      href={PROFILE.mailHref}
       target="_blank"
       rel="noopener noreferrer"
       onMouseEnter={handleEnter}
@@ -147,8 +148,11 @@ export default function Contact() {
         <EmailCTA />
         <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', marginTop: '1rem', flexWrap: 'wrap' }}>
           <span style={{ fontFamily: "'DM Mono', monospace", fontSize: '13px', color: 'rgba(255,255,255,0.45)', letterSpacing: '0.06em' }}>
-            📍 Currently in Bengaluru, India 🇮🇳
+            📍 Currently in {PROFILE.location} 🇮🇳
           </span>
+          <a href={PROFILE.phoneHref} style={{ fontFamily: "'DM Mono', monospace", fontSize: '13px', color: 'rgba(255,255,255,0.65)' }}>
+            {PROFILE.phone}
+          </a>
           <Clock />
         </div>
       </div>
@@ -173,7 +177,7 @@ export default function Contact() {
       {/* Footer bar */}
       <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, borderTop: '1px solid rgba(255,255,255,0.07)', padding: '1.2rem clamp(1.5rem, 8vw, 8rem)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
         <span style={{ fontFamily: "'DM Mono', monospace", fontSize: '10px', letterSpacing: '0.15em', color: 'rgba(255,255,255,0.22)', textTransform: 'uppercase' }}>
-          Ayush Tripathi · Full Stack Developer
+          {PROFILE.name} · {PROFILE.title}
         </span>
         <span style={{ fontFamily: "'DM Mono', monospace", fontSize: '10px', letterSpacing: '0.1em', color: 'rgba(255,255,255,0.22)' }}>
           ©2026

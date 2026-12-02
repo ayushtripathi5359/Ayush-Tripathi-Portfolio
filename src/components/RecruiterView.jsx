@@ -19,8 +19,10 @@ export default function RecruiterView() {
           <div className="rv-actions">
             <a className="rv-btn rv-btn-primary" href={PROFILE.resume} {...ext}>Download resume ↓</a>
             <a className="rv-btn" href={PROFILE.mailHref} {...ext}>{PROFILE.email}</a>
+            <a className="rv-btn" href={PROFILE.phoneHref}>{PROFILE.phone}</a>
             <a className="rv-btn" href={PROFILE.github} {...ext}>GitHub ↗</a>
             <a className="rv-btn" href={PROFILE.linkedin} {...ext}>LinkedIn ↗</a>
+            <a className="rv-btn" href={PROFILE.leetcode} {...ext}>LeetCode ↗</a>
           </div>
         </header>
 

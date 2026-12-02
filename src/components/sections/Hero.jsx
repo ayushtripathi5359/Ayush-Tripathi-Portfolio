@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
-import { emit } from '../../data/profile.js'
+import { PROFILE, emit } from '../../data/profile.js'
 
 const LINE1 = 'AYUSH'.split('')
 const LINE2 = 'TRIPATHI'.split('')
@@ -247,7 +247,7 @@ export default function Hero() {
           <NavLink optional label="CONTACT"    href="#section-contact" />
           <button className="pill-btn hero-nav-opt" data-cursor="→" onClick={() => emit('app:terminal')} aria-label="Open terminal" title="Terminal (press `)">&gt;_</button>
           <button className="pill-btn pill-btn-gold" data-cursor="→" onClick={() => emit('app:recruiter', true)}>Recruiter mode</button>
-          <NavLink label="RESUME ↗"   href="/Ayush-Tripathi-Resume.pdf" external gold />
+          <NavLink label="RESUME ↗"   href={PROFILE.resume} external gold />
         </nav>
       </div>
 
@@ -257,7 +257,7 @@ export default function Hero() {
         <div ref={roleRef} style={{ display: 'flex', alignItems: 'flex-start', gap: '1.25rem', marginBottom: 'clamp(1rem, 2vw, 1.75rem)' }}>
           <span style={{ width: '24px', height: '1px', background: GOLD, marginTop: '0.55em', flexShrink: 0 }} />
           <p style={{ fontFamily: MONO, fontSize: 'clamp(10px, 0.9vw, 13px)', letterSpacing: '0.2em', color: 'rgba(255,255,255,0.7)', textTransform: 'uppercase', lineHeight: 1.7 }}>
-            Full Stack Developer<br />Bengaluru, India
+            {PROFILE.title}<br />{PROFILE.location}
           </p>
         </div>
 

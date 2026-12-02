@@ -5,7 +5,7 @@ const PROMPT = 'visitor@ayush:~$'
 const QUICK  = ['help', 'whoami', 'ls projects', 'cat experience', 'cat skills', 'hire ayush']
 const COMPLETIONS = [
   'help', 'whoami', 'ls', 'ls projects', 'ls experience', 'cat about', 'cat experience', 'cat projects',
-  'cat skills', 'cat contact', 'open resume', 'open github', 'open linkedin', 'resume', 'hire ayush',
+  'cat skills', 'cat contact', 'open resume', 'open github', 'open linkedin', 'open leetcode', 'resume', 'hire ayush',
   'game', 'recruiter', 'clear', 'exit',
   ...PROJECTS.filter(p => p.href).map(p => `open ${p.name.toLowerCase()}`),
 ]
@@ -18,7 +18,7 @@ const HELP = [
   '  whoami              who is this guy',
   '  ls [projects|experience]',
   '  cat <about|experience|projects|skills|contact>',
-  '  open <project|resume|github|linkedin>',
+  '  open <project|resume|github|linkedin|leetcode>',
   '  hire ayush          the correct command',
   '  game                play Bug Squash',
   '  recruiter           switch to the one-page summary',
@@ -42,7 +42,7 @@ function run(raw) {
     case 'whoami':
       return [
         `${PROFILE.name} — ${PROFILE.title}, ${PROFILE.location}`,
-        'Builds web, mobile and AI products with React, Next.js, React Native and Node.js.',
+        PROFILE.summary,
         `Currently: ${JOBS[0].role} at ${JOBS[0].company}.`,
       ]
 
@@ -58,17 +58,18 @@ function run(raw) {
       if (arg === 'experience') return JOBS.flatMap(j => [
         `${j.role} @ ${j.company}  [${j.period}]`,
         ...j.points.map(p => `  - ${p}`),
+        ...(j.links ?? []).map(({ label, href }) => `  ${label}  →  ${href}`),
         '',
       ])
       if (arg === 'projects') return PROJECTS.flatMap(p => [`${p.name}  (${p.tags})`, `  ${p.desc}`, p.href ? `  ${p.href}` : '  no public link yet', ''])
       if (arg === 'skills') return SKILL_GROUPS.flatMap(g => [`${g.label}:`, `  ${g.items}`])
-      if (arg === 'contact') return [`email     ${PROFILE.email}`, `github    ${PROFILE.github}`, `linkedin  ${PROFILE.linkedin}`]
+      if (arg === 'contact') return [`email     ${PROFILE.email}`, `phone     ${PROFILE.phone}`, `github    ${PROFILE.github}`, `linkedin  ${PROFILE.linkedin}`, `leetcode  ${PROFILE.leetcode}`]
       if (arg === 'resume') { open(PROFILE.resume); return ['Binary file. Opening resume.pdf in a new tab…'] }
       return [`cat: ${rest.join(' ')}: No such file or directory`]
 
     case 'open': {
-      if (!arg) return ['usage: open <project|resume|github|linkedin>']
-      const targets = { resume: PROFILE.resume, github: PROFILE.github, linkedin: PROFILE.linkedin }
+      if (!arg) return ['usage: open <project|resume|github|linkedin|leetcode>']
+      const targets = { resume: PROFILE.resume, github: PROFILE.github, linkedin: PROFILE.linkedin, leetcode: PROFILE.leetcode }
       const proj = PROJECTS.find(p => p.name.toLowerCase() === arg || p.name.toLowerCase().replace(/ /g, '-') === arg)
       const href = targets[arg] || proj?.href
       if (!href) return [proj ? `${proj.name} has no public link yet.` : `open: ${rest.join(' ')}: not found. Try 'ls projects'.`]

@@ -86,7 +86,6 @@ function ProjectRow({ num, name, tags, accent, desc, mockup, href, index, onEnte
   const numRef  = useRef(null)
   const nameRef = useRef(null)
   const tagsRef = useRef(null)
-  const viewRef = useRef(null)
   const [hovered, setHovered] = useState(false)
 
   useGSAP(() => {
@@ -98,13 +97,11 @@ function ProjectRow({ num, name, tags, accent, desc, mockup, href, index, onEnte
   const handleEnter = () => {
     setHovered(true)
     gsap.to(nameRef.current, { x: 22,    duration: 0.35, ease: 'power2.out' })
-    gsap.to(viewRef.current, { y: 0, opacity: 1, duration: 0.3, ease: 'power2.out' })
     onEnter({ name, num, tags, accent, mockup })
   }
   const handleLeave = () => {
     setHovered(false)
     gsap.to(nameRef.current, { x: 0,     duration: 0.35, ease: 'power2.out' })
-    gsap.to(viewRef.current, { y: 8, opacity: 0, duration: 0.25, ease: 'power2.in' })
     onLeave()
   }
 
@@ -137,9 +134,9 @@ function ProjectRow({ num, name, tags, accent, desc, mockup, href, index, onEnte
         <span ref={nameRef} style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 'clamp(2.25rem, 5.5vw, 4.75rem)', color: '#080808', letterSpacing: '0.02em', lineHeight: 0.9, display: 'block', willChange: 'transform' }}>
           {name}
         </span>
-        <span ref={viewRef} className="project-desc" style={{ fontFamily: "'DM Mono', monospace", fontSize: '11px', letterSpacing: '0.15em', color: accent, position: 'absolute', bottom: '-18px', left: 0, opacity: 0, transform: 'translateY(8px)', textTransform: 'uppercase' }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.875rem', color: 'rgba(8,8,8,0.72)', lineHeight: 1.5, marginTop: '0.5rem' }}>
           {desc}
-        </span>
+        </p>
       </div>
       <span ref={tagsRef} className="project-tags" style={{ fontFamily: "'DM Mono', monospace", fontSize: '13px', color: 'rgba(8,8,8,0.45)', letterSpacing: '0.05em', textAlign: 'right' }}>
         {tags}

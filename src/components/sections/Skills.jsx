@@ -53,7 +53,7 @@ const NextIcon = () => (
 /* ── Data ───────────────────────────────────────────────────── */
 const SKILLS = [
   {
-    bg: '#FFD166', name: 'React', usedIn: 'SIX · MyStayInn · CRM',
+    bg: '#FFD166', name: 'React', usedIn: 'SIX · Search Homes India',
     oneliner: 'Web UIs & state management',
     bullets: ['Code splitting & memoization', 'Redux Toolkit & Redux-Saga', 'Responsive, production UIs'],
     Icon: ReactIcon,
@@ -67,7 +67,7 @@ const SKILLS = [
   {
     bg: '#4ECDC4', name: 'React Native', usedIn: 'MyStayInn · Karigar',
     oneliner: 'Cross-platform mobile apps',
-    bullets: ['Android, iOS & Expo', '15+ REST API integrations', '30% faster screen loads'],
+    bullets: ['Android, iOS, Expo & NativeWind', '15+ REST API integrations', '30% faster screen loads'],
     Icon: NativeIcon,
   },
   {
@@ -77,9 +77,9 @@ const SKILLS = [
     Icon: TSIcon,
   },
   {
-    bg: '#FFD166', name: 'Node.js', usedIn: 'MECNTEC CRM',
+    bg: '#FFD166', name: 'Node.js', usedIn: 'Search Homes India CRM',
     oneliner: 'REST APIs & real-time',
-    bullets: ['Express.js & FastAPI services', 'JWT auth & Socket.io', '25% faster API responses'],
+    bullets: ['Express.js services', 'JWT auth & Socket.io', '25% faster API responses'],
     Icon: NodeIcon,
   },
   {

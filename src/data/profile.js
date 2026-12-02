@@ -2,18 +2,22 @@
    recruiter mode and the terminal. */
 
 const EMAIL = 'ayushtripathi5359@gmail.com'
+const SEARCH_HOMES_INDIA = 'https://searchhomesindia.com/'
 
 export const PROFILE = {
   name: 'Ayush Tripathi',
-  title: 'Full Stack Developer',
+  title: 'Full Stack & Mobile Developer',
   location: 'Bengaluru, India',
   email: EMAIL,
+  phone: '+91 7451888545',
+  phoneHref: 'tel:+917451888545',
   mailHref: `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}`,
   resume: '/Ayush-Tripathi-Resume.pdf',
   github: 'https://github.com/ayushtripathi5359',
   linkedin: 'https://www.linkedin.com/in/ayush-tripathi-74171b1b9/',
+  leetcode: 'https://leetcode.com/u/ayushtripathi5359/',
   summary:
-    'Full stack developer building web and mobile apps with React, Next.js, React Native, TypeScript and Node.js. I implement new features, optimize performance, integrate payment systems, build REST APIs and ship AI-powered workflows.',
+    'Full stack and mobile developer with 1+ year of production experience building web and mobile apps with React, Next.js, React Native, TypeScript and the MERN stack. I work on real estate CRM, property-management apps, AI voice-agent integrations, REST APIs, payment systems and performance optimization.',
   education: {
     degree: 'B.Tech, Computer Science and Engineering',
     school: 'Shri Ram Murti Smarak College of Engineering and Technology',
@@ -32,7 +36,7 @@ export const METRICS = [
 
 export const SKILL_GROUPS = [
   { label: 'Languages', items: 'JavaScript (ES6+), TypeScript, C++, SQL, HTML5, CSS3' },
-  { label: 'Frontend & Mobile', items: 'React.js, Next.js, React Native, Expo, Redux Toolkit, Tailwind CSS, Framer Motion, SSR, Responsive Web Design' },
+  { label: 'Frontend & Mobile', items: 'React.js, Next.js, React Native, Expo, Redux Toolkit, Redux-Saga, Tailwind CSS, NativeWind, Framer Motion, server-side rendering (SSR), responsive design' },
   { label: 'Backend & Data', items: 'Node.js, Express.js, FastAPI, REST APIs, WebSockets (Socket.io), JWT Authentication, MongoDB, Prisma ORM, Cashfree, PayU' },
   { label: 'Tools & DevOps', items: 'Git, GitHub, Docker, AWS (EC2), CI/CD pipelines, Postman, MongoDB Compass' },
   { label: 'Core CS', items: 'Data Structures and Algorithms (200+ LeetCode problems), Operating Systems, DBMS' },
@@ -43,10 +47,11 @@ export const JOBS = [
     role: 'Full Stack Developer',
     company: 'MECNTEC',
     period: 'Aug 2026 – Present',
+    links: [{ label: 'Search Homes India', href: SEARCH_HOMES_INDIA }],
     points: [
-      'Enhanced real estate CRM modules with React.js, Node.js, Express.js and MongoDB — property tracking, lead management and client workflows.',
-      'Integrated AI voice agents for lead qualification, appointment booking and follow-ups, cutting manual outreach by ~40%.',
-      'Resolved 20+ production issues across frontend, backend and database layers; improved API response times by 25%.',
+      'Enhanced the Search Homes India production CRM with React, Node.js, Express and MongoDB, improving lead management, property tracking and client workflows.',
+      'Integrated AI voice agents for lead qualification, appointment scheduling and automated follow-ups, reducing manual outreach by approximately 40%.',
+      'Resolved 20+ production issues across UI, APIs and databases and improved API response times by 25%.',
     ],
   },
   {
@@ -59,31 +64,20 @@ export const JOBS = [
       { label: 'ClusterX', href: 'https://clusterx.ai/' },
     ],
     points: [
-      'Joined as a trainee, converted to full-time in Apr 2026. Built and deployed the MyStayInn React Native apps with 15+ REST APIs.',
-      'Implemented Cashfree payment workflows and webhooks, reducing payment processing latency by 20%.',
-      'Cut screen load times by 30% across React.js and React Native via lazy loading, code splitting and memoization.',
-      'Built mobile-first Android and iOS components and managed global state with Redux-Saga.',
-    ],
-  },
-  {
-    role: 'Associate Software Developer Intern',
-    company: 'Prestigious Gaming',
-    period: 'Apr 2025 – Jun 2025',
-    links: [{ label: 'Live site', href: 'https://www.prestigiousgaming.in/' }],
-    points: [
-      'Developed the production website with React.js and Tailwind CSS — landing, features, mission and culture sections.',
-      'Shipped responsive UI components, optimized across desktop and mobile.',
+      'Converted from trainee to full-time in Apr 2026 and shipped MyStayInn React Native property-management features with 15+ REST API integrations.',
+      'Implemented Cashfree payment flows and webhooks, reducing payment processing latency by 20% through frontend and backend optimizations.',
+      'Built Android and iOS interfaces with Redux-Saga and cut React and React Native screen load times by 30% using lazy loading, code splitting and memoization.',
     ],
   },
 ]
 
 export const PROJECTS = [
-  { num: '01', name: 'SIX',                tags: 'Next.js · Redux-Saga',        accent: '#FF6B6B', desc: 'Vehicle & property marketplace for buyers, sellers and dealers', mockup: 'prism',   href: 'https://www.six.ind.in/' },
-  { num: '02', name: 'MYSTAYINN',          tags: 'React Native · Cashfree',     accent: '#4ECDC4', desc: 'Customer app · 15+ APIs, Cashfree payments, 30% faster screens', mockup: 'flux',    href: 'https://play.google.com/store/apps/details?id=in.co.mystayinn.customer' },
+  { num: '01', name: 'SIX',                tags: 'React · Next.js · Redux-Saga · REST APIs', accent: '#FF6B6B', desc: 'Built vehicle and property listing workflows for buyers, sellers and dealers using Redux-Saga', mockup: 'prism',   href: 'https://www.six.ind.in/' },
+  { num: '02', name: 'MYSTAYINN',          tags: 'React Native · Cashfree',     accent: '#4ECDC4', desc: 'Property-management app with 15+ REST API integrations and Cashfree payments', mockup: 'flux',    href: 'https://play.google.com/store/apps/details?id=in.co.mystayinn.customer' },
   { num: '03', name: 'MYSTAYINN BUSINESS', tags: 'React Native · Redux-Saga',   accent: '#4ECDC4', desc: 'Property-management app for hosts and business owners', mockup: 'flux',    href: 'https://play.google.com/store/apps/details?id=in.co.mystayinn.business' },
   { num: '04', name: 'CLUSTERX',           tags: 'AI Agents · Automation',      accent: '#FF6B6B', desc: 'AI agents that automate sales, hiring and operations for businesses', mockup: 'flux',    href: 'https://clusterx.ai/' },
-  { num: '05', name: 'PRESTIGIOUS GAMING', tags: 'React · Tailwind CSS',        accent: '#FFD166', desc: 'Production company website · responsive across devices', mockup: 'orbital', href: 'https://www.prestigiousgaming.in/' },
-  { num: '06', name: 'KARIGAR',            tags: 'Expo · FastAPI · RAG · PayU', accent: '#C77DFF', desc: 'In progress · diamond & jewellery commerce with an AI concierge', mockup: 'gem' },
+  { num: '05', name: 'SEARCH HOMES INDIA', tags: 'React · Node.js · Express · MongoDB', accent: '#FFD166', desc: 'Real estate platform with CRM workflows for lead management, property tracking and AI voice agents', mockup: 'orbital', href: SEARCH_HOMES_INDIA },
+  { num: '06', name: 'KARIGAR',            tags: 'React Native · Expo · TypeScript · FastAPI · PayU', accent: '#C77DFF', desc: 'In progress · diamond and jewellery commerce for Android, iOS and web, with server-verified PayU payments, a RAG AI concierge and live gold and diamond rates', mockup: 'gem' },
 ]
 
 /* Tiny event bus — matches the window-event idiom used elsewhere */

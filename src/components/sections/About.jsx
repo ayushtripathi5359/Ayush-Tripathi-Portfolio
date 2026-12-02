@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
+import { PROFILE } from '../../data/profile.js'
 
 const QUOTE_LINES = [
   '"I obsess over the',
@@ -157,10 +158,10 @@ export default function About() {
             </p>
           ))}
           <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 'clamp(1rem, 1.4vw, 1.125rem)', color: 'rgba(8,8,8,0.8)', lineHeight: 1.65, maxWidth: '52ch', marginTop: '2rem' }}>
-            Full stack developer building web and mobile apps with React, Next.js, React Native and Node.js. I implement new features, optimize performance, integrate payment systems, build REST APIs and ship AI-powered workflows.
+            {PROFILE.summary}
           </p>
           <p style={{ fontFamily: "'DM Mono', monospace", fontSize: '12px', letterSpacing: '0.1em', color: 'rgba(8,8,8,0.55)', textTransform: 'uppercase', marginTop: '1.25rem', lineHeight: 1.6 }}>
-            B.Tech, Computer Science &amp; Engineering · 2021–2025<br />SRMS College of Engineering and Technology
+            {PROFILE.education.degree} · {PROFILE.education.period}<br />{PROFILE.education.school}
           </p>
         </div>
 
