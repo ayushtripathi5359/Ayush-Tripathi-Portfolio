@@ -53,7 +53,7 @@ const NextIcon = () => (
 /* ── Data ───────────────────────────────────────────────────── */
 const SKILLS = [
   {
-    bg: '#FFD166', name: 'React', usedIn: 'SIX · Search Homes India',
+    bg: '#FFD166', name: 'React', usedIn: 'SIX · Real estate CRM',
     oneliner: 'Web UIs & state management',
     bullets: ['Code splitting & memoization', 'Redux Toolkit & Redux-Saga', 'Responsive, production UIs'],
     Icon: ReactIcon,
@@ -77,7 +77,7 @@ const SKILLS = [
     Icon: TSIcon,
   },
   {
-    bg: '#FFD166', name: 'Node.js', usedIn: 'Search Homes India CRM',
+    bg: '#FFD166', name: 'Node.js', usedIn: 'MECNTEC CRM',
     oneliner: 'REST APIs & real-time',
     bullets: ['Express.js services', 'JWT auth & Socket.io', '25% faster API responses'],
     Icon: NodeIcon,

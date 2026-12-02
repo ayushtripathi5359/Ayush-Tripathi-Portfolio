@@ -47,9 +47,9 @@ export const JOBS = [
     role: 'Full Stack Developer',
     company: 'MECNTEC',
     period: 'Aug 2026 – Present',
-    links: [{ label: 'Search Homes India', href: SEARCH_HOMES_INDIA }],
+    links: [{ label: 'Search Homes India (property listings)', href: SEARCH_HOMES_INDIA }],
     points: [
-      'Enhanced the Search Homes India production CRM with React, Node.js, Express and MongoDB, improving lead management, property tracking and client workflows.',
+      'Enhanced production real estate CRM modules with React, Node.js, Express and MongoDB, improving lead management, property tracking and client workflows.',
       'Integrated AI voice agents for lead qualification, appointment scheduling and automated follow-ups, reducing manual outreach by approximately 40%.',
       'Resolved 20+ production issues across UI, APIs and databases and improved API response times by 25%.',
     ],
@@ -76,7 +76,7 @@ export const PROJECTS = [
   { num: '02', name: 'MYSTAYINN',          tags: 'React Native · Cashfree',     accent: '#4ECDC4', desc: 'Property-management app with 15+ REST API integrations and Cashfree payments', mockup: 'flux',    href: 'https://play.google.com/store/apps/details?id=in.co.mystayinn.customer' },
   { num: '03', name: 'MYSTAYINN BUSINESS', tags: 'React Native · Redux-Saga',   accent: '#4ECDC4', desc: 'Property-management app for hosts and business owners', mockup: 'flux',    href: 'https://play.google.com/store/apps/details?id=in.co.mystayinn.business' },
   { num: '04', name: 'CLUSTERX',           tags: 'AI Agents · Automation',      accent: '#FF6B6B', desc: 'AI agents that automate sales, hiring and operations for businesses', mockup: 'flux',    href: 'https://clusterx.ai/' },
-  { num: '05', name: 'SEARCH HOMES INDIA', tags: 'React · Node.js · Express · MongoDB', accent: '#FFD166', desc: 'Real estate platform with CRM workflows for lead management, property tracking and AI voice agents', mockup: 'orbital', href: SEARCH_HOMES_INDIA },
+  { num: '05', name: 'SEARCH HOMES INDIA', tags: 'Real Estate · Property Listings', accent: '#FFD166', desc: 'Property listing website for buying, selling and renting homes, plots and commercial spaces across India', mockup: 'orbital', href: SEARCH_HOMES_INDIA },
   { num: '06', name: 'KARIGAR',            tags: 'React Native · Expo · TypeScript · FastAPI · PayU', accent: '#C77DFF', desc: 'In progress · diamond and jewellery commerce for Android, iOS and web, with server-verified PayU payments, a RAG AI concierge and live gold and diamond rates', mockup: 'gem' },
 ]
 
